@@ -4,11 +4,23 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:PicApp"
+    xmlns:pages="clr-namespace:PicApp.Pages"
+    Shell.FlyoutBehavior="Disabled"
     Title="PicApp">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Entrance"
+        ContentTemplate="{DataTemplate pages:EntrancePage}"
+        Route="EntrancePage" />
+
+    <ShellContent
+        Title="Browser"
+        ContentTemplate="{DataTemplate pages:BrowserPage}"
+        Route="BrowserPage" />
+
+    <ShellContent
+        Title="View"
+        ContentTemplate="{DataTemplate pages:ViewPage}"
+        Route="ViewPage" />
 
 </Shell>
