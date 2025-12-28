@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PicApp"
+             xmlns:pages="clr-namespace:PicApp.Pages"
+             x:Class="PicApp.Pages.BrowserPage"
+             Shell.NavBarIsVisible="False"
+             Title="BrowserPage">
+
+    <Grid
+        Padding="20,10"
+        RowSpacing="15"
+        BackgroundColor="#FFE7E7E7"
+        RowDefinitions="Auto,*,Auto,5">
+
+        <Label
+            Grid.Row="0"
+            FontFamily="WolgastTwoBoldCyrFontAlias"
+            Text="Save Your Impressions!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <ListView
+            Grid.Row="1"
+            x:Name="PictureList"
+            ItemSelected="OnPictureList_ItemSelected"
+            ItemsSource="{Binding PicCollection}"
+            HasUnevenRows="True"
+            SeparatorVisibility="Default"
+            CachingStrategy="RecycleElement"
+            RowHeight="60">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+
+                    <ViewCell>
+                        <HorizontalStackLayout>
+
+                            <Image
+                                Source="{Binding PicturePath}"
+                                WidthRequest="50" 
+                                HeightRequest="50" 
+                                Aspect="AspectFit" />
+
+                            <VerticalStackLayout>
+
+                                <Label
+                                    Text="{Binding PictureFileName}"
+                                    FontSize="14"
+                                    FontFamily = "MonospaceFiraCodeFontAlias"
+                                    Padding="10, 15, 10, 0"
+                                    HorizontalOptions="Start" />
+
+                                <Label 
+                                    Text="{Binding Description}"
+                                    FontSize="12"
+                                    FontFamily = "MonospaceFiraCodeFontAlias"
+                                    FontAttributes="Italic"
+                                    Padding="10, 0, 10, 15"
+                                    HorizontalOptions="Start" />
+
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </ViewCell>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+        <HorizontalStackLayout
+            Grid.Row="2"
+            Padding="20,0,20,0"
+            Spacing="15"
+            HorizontalOptions="Center">
+
+            <Button
+                x:Name="GoToViewPageBtn"
+                Text="Открыть"
+                SemanticProperties.Hint="View Picture"
+                Style="{StaticResource OrdinaryButtonStyle}"
+                Clicked="OnGoToViewPageBtn_Clicked" />
+
+            <Button
+                x:Name="RemovePictureBtn"
+                Text="Удалить"
+                SemanticProperties.Hint="Remove Picture"
+                Style="{StaticResource OrdinaryButtonStyle}"
+                Clicked="OnRemovePictureBtn_Clicked" />
+
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>

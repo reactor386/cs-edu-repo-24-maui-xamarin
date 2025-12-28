@@ -27,11 +27,11 @@
 		<ApplicationId>com.companyname.picapp</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>1.0.100</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.0.101</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<AssemblyVersion>1.0.100.0</AssemblyVersion>
-		<FileVersion>1.0.100.1</FileVersion>
+		<AssemblyVersion>1.0.101.0</AssemblyVersion>
+		<FileVersion>1.0.101.1</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
 		<Copyright Condition=" '$(CopyrightYear)' != '' ">Copyright © $(CopyrightYear)</Copyright>
@@ -72,6 +72,10 @@
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.110" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Triggers\" />
 	</ItemGroup>
 
 </Project>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PicApp"
+             xmlns:pages="clr-namespace:PicApp.Pages"
+             xmlns:trgrs="clr-namespace:PicApp.Triggers"
+             x:Class="PicApp.Pages.EntrancePage"
+             Shell.NavBarIsVisible="False"
+             Title="EntrancePage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Style x:Key="PinTextLabelStyle" TargetType="Label">
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label"
+                        Binding="{Binding Source={RelativeSource Self}, Path=Text.Length}"
+                        Value="4">
+                        <Setter Property="TextColor" Value="BlueViolet" />
+                        <DataTrigger.EnterActions>
+                            <!-- TriggerAction<T> -->
+                            <trgrs:AcceptPinCodeAction MovementDurationSec="1" />
+                        </DataTrigger.EnterActions>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="PinTextSubstrateLabelStyle" TargetType="Label">
+                <!-- default value to apply if a Trigger's value is NOT equal -->
+                <!-- to achieve a "property not equal" condition -->
+                <Setter Property="IsVisible" Value="False" />
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label"
+                        Binding="{Binding Source={x:Reference PinText}, Path=Text.Length}"
+                        Value="0">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid
+        Padding="20,10"
+        RowSpacing="15"
+        RowDefinitions="Auto,*,Auto,25"
+        HorizontalOptions="Center">
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="0,5"
+            Spacing="60"
+            HorizontalOptions="Center">
+
+            <Label
+                FontFamily="WolgastTwoNormalCyrFontAlias"
+                Text="Welcome to PicApp!"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Grid>
+                <Label
+                    x:Name="PinTextSubstrate"
+                    ZIndex="0"
+                    Text="●●●●"
+                    FontSize="36"
+                    CharacterSpacing="3"
+                    TextColor="LightGray"
+                    Style="{StaticResource PinTextSubstrateLabelStyle}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+                <Label
+                    x:Name="PinText"
+                    ZIndex="1"
+                    Text=""
+                    FontSize="36"
+                    CharacterSpacing="3"
+                    TextColor="Violet"
+                    Style="{StaticResource PinTextLabelStyle}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+            </Grid>
+
+            <Label
+                x:Name="SetPinDirective"
+                Text=""
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+
+        <Grid
+            Grid.Row="2"
+            Padding="0,0,0,0"
+            RowSpacing="5"
+            ColumnSpacing="5"
+            RowDefinitions="*,Auto,Auto,Auto,Auto,*"
+            ColumnDefinitions="*,Auto,Auto,Auto,*"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+
+            <Button
+                Grid.Row="1"
+                Grid.Column="1"
+                x:Name="K1Btn"
+                Text="1"
+                SemanticProperties.Hint="Key 1"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="1"
+                Grid.Column="2"
+                x:Name="K2Btn"
+                Text="2"
+                SemanticProperties.Hint="Key 2"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="1"
+                Grid.Column="3"
+                x:Name="K3Btn"
+                Text="3"
+                SemanticProperties.Hint="Key 3"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="2"
+                Grid.Column="1"
+                x:Name="K4Btn"
+                Text="4"
+                SemanticProperties.Hint="Key 4"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="2"
+                Grid.Column="2"
+                x:Name="K5Btn"
+                Text="5"
+                SemanticProperties.Hint="Key 5"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="2"
+                Grid.Column="3"
+                x:Name="K6Btn"
+                Text="6"
+                SemanticProperties.Hint="Key 6"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="3"
+                Grid.Column="1"
+                x:Name="K7Btn"
+                Text="7"
+                SemanticProperties.Hint="Key 7"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="3"
+                Grid.Column="2"
+                x:Name="K8Btn"
+                Text="8"
+                SemanticProperties.Hint="Key 8"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="3"
+                Grid.Column="3"
+                x:Name="K9Btn"
+                Text="9"
+                SemanticProperties.Hint="Key 9"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="4"
+                Grid.Column="1"
+                x:Name="ExitBtn"
+                Text="✗"
+                SemanticProperties.Hint="Exit"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnExitBtn_Clicked" />
+
+            <Button
+                Grid.Row="4"
+                Grid.Column="2"
+                x:Name="K0Btn"
+                Text="0"
+                SemanticProperties.Hint="Key 0"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnKeyBtn_Clicked" />
+
+            <Button
+                Grid.Row="4"
+                Grid.Column="3"
+                x:Name="BackSpaceBtn"
+                Text="◁"
+                SemanticProperties.Hint="BackSpace"
+                Style="{StaticResource PinButtonStyle}"
+                Clicked="OnBackSpaceBtn_Clicked" />
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

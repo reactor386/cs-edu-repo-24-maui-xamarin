@@ -2,6 +2,7 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:PicApp"
+             xmlns:pages="clr-namespace:PicApp.Pages"
              xmlns:cmp="clr-namespace:Microsoft.Maui.Controls.Compatibility;assembly=Microsoft.Maui.Controls"
              xmlns:sys="clr-namespace:System;assembly=netstandard"
              x:Class="PicApp.App">
@@ -10,6 +11,61 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+
+                <ResourceDictionary>
+
+                    <Style x:Key="OrdinaryButtonStyle" TargetType="Button">
+
+                        <!-- VisualState for all buttons -->
+                        <Setter Property="VisualStateManager.VisualStateGroups">
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+
+                                    <!-- -->
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <!-- -->
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="0.8" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                    <!-- work for Windows only, but must be defined in any platform
+                                      to return the Button to its Normal state -->
+                                    <!-- <VisualState x:Name="PointerOver" /> -->
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Property="Scale" Value="1.1" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                    <VisualState x:Name="Disabled">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="LightGray" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </Setter>
+
+                    </Style>
+
+                    <Style x:Key="PinButtonStyle" TargetType="Button"
+                        BasedOn="{StaticResource OrdinaryButtonStyle}">
+
+                        <Setter Property="CornerRadius" Value="10" />
+                        <Setter Property="Opacity" Value="0.9" />
+                        <Setter Property="FontSize" Value="14" />
+
+                    </Style>
+
+                </ResourceDictionary>
+
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PicApp"
+             xmlns:pages="clr-namespace:PicApp.Pages"
+             x:Class="PicApp.Pages.ViewPage"
+             Shell.NavBarIsVisible="True">
+
+<!--
+            BackgroundColor="DimGray"
+            TextColor="White"
+-->
+
+    <Shell.TitleView>
+        <Label
+            x:Name="PageTitleView"
+            Margin="0"
+            Padding="10,5"
+            HorizontalTextAlignment="Start"
+            VerticalTextAlignment="Center"
+            FontSize="12"
+            FontFamily = "MonospaceFiraCodeFontAlias"
+            Text="{Binding PictureItem.PicturePath}"/>
+    </Shell.TitleView>
+
+    <Grid
+        Margin="0"
+        Padding="10,5"
+        RowSpacing="5"
+        BackgroundColor="#FF1F1F1F"
+        RowDefinitions="Auto,*,Auto,5">
+
+<!--
+Grid.Row="0"
+-->
+
+        <Image
+            Grid.Row="1"
+            Source="{Binding PictureItem.PicturePath}"
+            Aspect="AspectFit" />
+
+        <VerticalStackLayout
+            Grid.Row="2"
+            Padding="30,5,20,5"
+            Spacing="5"
+            HorizontalOptions="Start">
+
+            <Label
+                x:Name="PictureDate"
+                FontSize="12"
+                FontFamily = "MonospaceFiraCodeFontAlias"
+                TextColor="White"
+                Text="{Binding PictureItem.PictureDate}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start" />
+
+            <Entry
+                x:Name="PictureDescription"
+                FontSize="14"
+                TextColor="White"
+                Text="{Binding PictureItem.Description}"
+                Placeholder="Your emotions"
+                PlaceholderColor="DimGray"
+                VerticalTextAlignment="Center"
+                HorizontalTextAlignment="Start"
+                VerticalOptions="Center" 
+                HorizontalOptions="Start" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
